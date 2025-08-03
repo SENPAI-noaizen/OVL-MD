@@ -1,0 +1,20 @@
+from yowsup.layers.protocol_messages.protocolentities import TextMessageProtocolEntity
+from yowsup.stacks import YowStackBuilder
+from yowsup.layers.auth import AuthLayer
+from yowsup.layers.network import NetworkLayer
+from yowsup.layers.protocol_messages import MessagesProtocolLayer
+
+class EchoLayer(MessagesProtocolLayer):
+    def onMessage(self, messageProtocolEntity):
+        response = TextMessageProtocolEntity(
+            "Echo: " + messageProtocolEntity.getBody(),
+            to=messageProtocolEntity.getFrom()
+        )
+        self.toLower(response)
+
+if __name__ == "__main__":
+    credentials = ("+243 852573962 ","monmotdepassewize  # Remplacez par vos informations
+    stack = YowStackBuilder().pushDefaultLayers(True).push(EchoLayer).build()
+    stack.setCredentials(credentials)
+    stack.start()  python bot.py
+
